@@ -1,0 +1,47 @@
+<div class="catalogo-container">
+  <div class="cabecera">
+    <h2>🎫 Historial de Reservas (Boletas Expandidas)</h2>
+  </div>
+
+  <div class="reservas-grid">
+    @for (reserva of reservas; track reserva.id) {
+      <div class="reserva-card">
+
+        <div class="reserva-header">
+          <h3>Reserva #{{ reserva.id }}</h3>
+          <span class="fecha">Creada: {{ reserva.creado }}</span>
+        </div>
+
+        <div class="reserva-vuelo">
+          <strong>✈️ Vuelo {{ reserva.vuelo.numero }}:</strong>
+          {{ reserva.vuelo.origen }} ➔ {{ reserva.vuelo.destino }}
+        </div>
+
+        <div class="reserva-pasajeros">
+          <h4>Pasajeros:</h4>
+          @for (pasajero of reserva.pasajeros; track pasajero.id) {
+            <div class="pasajero-item">
+              <p>👤 <strong>{{ pasajero.nombre }}</strong> (Doc: {{ pasajero.documento }})</p>
+
+              <ul class="equipaje-lista">
+                @for (item of pasajero.equipaje; track item.id) {
+                  <li>🎒 {{ item.cantidad }}x {{ item.equipaje.tamano }} - S/ {{ item.subtotal }}</li>
+                } @empty {
+                  <li><em>Sin equipaje adicional</em></li>
+                }
+              </ul>
+            </div>
+          }
+        </div>
+
+        <div class="reserva-footer">
+          <strong>Total Pagado:</strong>
+          <span class="precio-total">S/ {{ reserva.total }}</span>
+        </div>
+
+      </div>
+    } @empty {
+      <p class="vacio">No hay reservas registradas en el sistema...</p>
+    }
+  </div>
+</div>

@@ -1,0 +1,9 @@
+.catalogo-container {
+  background: rgba(20, 20, 40, 0.8) !important;
+  color: white !important;
+  border: 1px solid rgba(0, 242, 255, 0.3);
+}
+
+.tabla-vuelos th {
+  color: #00f2ff !important;
+}

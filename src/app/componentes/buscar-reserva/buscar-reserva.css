@@ -1,0 +1,24 @@
+.catalogo-container { background: white; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); padding: 30px; max-width: 900px; margin: 0 auto; }
+.cabecera { border-bottom: 2px solid #f1f1f1; padding-bottom: 15px; margin-bottom: 25px; }
+.caja-busqueda { background: #f4f6f8; padding: 20px; border-radius: 8px; margin-bottom: 20px; border: 1px solid #e1e4e8; }
+.fila-inputs { display: flex; gap: 15px; align-items: center; }
+.input-control { flex: 1; padding: 12px; border: 1px solid #ccc; border-radius: 6px; font-size: 1rem; }
+.btn-buscar { background: #007bff; color: white; border: none; padding: 12px 25px; border-radius: 6px; font-weight: bold; cursor: pointer; transition: 0.2s; white-space: nowrap; }
+.btn-buscar:hover { background: #0056b3; }
+.btn-buscar:disabled { background: #99c2ff; cursor: not-allowed; }
+.alerta-error { background: #f8d7da; color: #721c24; padding: 15px; border-radius: 8px; font-weight: bold; border: 1px solid #f5c6cb; text-align: center; }
+.mt-4 { margin-top: 25px; }
+
+/* ESTILOS DE LA TARJETA RECICLADOS DEL PASO 3 */
+.reserva-card { border: 1px solid #e0e0e0; border-radius: 10px; background: #fafafa; overflow: hidden; }
+.reserva-header { background: #2c3e50; color: white; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; }
+.reserva-header h3 { margin: 0; font-size: 1.2rem; }
+.fecha { font-size: 0.9rem; color: #ccc; }
+.reserva-vuelo { padding: 15px 20px; background: #eef5ff; border-bottom: 1px dashed #ccc; color: #0056b3; }
+.reserva-pasajeros { padding: 20px; }
+.reserva-pasajeros h4 { margin-top: 0; margin-bottom: 15px; color: #444; border-bottom: 2px solid #007bff; display: inline-block; padding-bottom: 5px; }
+.pasajero-item { background: white; border: 1px solid #eee; padding: 15px; border-radius: 8px; margin-bottom: 10px; }
+.pasajero-item p { margin: 0 0 10px 0; color: #333; }
+.equipaje-lista { margin: 0; padding-left: 20px; color: #666; font-size: 0.95rem; }
+.reserva-footer { padding: 15px 20px; background: #fff; border-top: 1px solid #e0e0e0; display: flex; justify-content: space-between; align-items: center; font-size: 1.2rem; }
+.precio-total { color: #28a745; font-weight: 800; font-size: 1.5rem; }

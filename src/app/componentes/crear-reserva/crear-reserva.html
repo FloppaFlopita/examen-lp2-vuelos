@@ -1,0 +1,56 @@
+<div class="catalogo-container">
+  <div class="cabecera"><h2>➕ Registrar Nueva Reserva</h2></div>
+
+  @if (mensajeExito) { <div class="alerta-exito">{{ mensajeExito }}</div> }
+
+  <form [formGroup]="reservaForm" (ngSubmit)="guardarReserva()">
+    <div class="seccion-formulario">
+      <label>1. Selecciona el Vuelo:</label>
+      <select formControlName="vuelo" class="input-control">
+        <option value="">-- Elige un vuelo --</option>
+        @for (vuelo of vuelosDisponibles; track vuelo.id) {
+          <option [value]="vuelo.id">{{ vuelo.numero }} ({{ vuelo.origen }} a {{ vuelo.destino }}) - S/ {{ vuelo.precio }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="seccion-formulario" formArrayName="pasajeros">
+      <div class="header-pasajeros">
+        <label>2. Pasajeros:</label>
+        <button type="button" class="btn-secundario" (click)="agregarPasajero()">+ Añadir otro pasajero</button>
+      </div>
+
+      @for (pasajero of pasajerosFormArray.controls; track $index) {
+        <div class="caja-pasajero" [formGroupName]="$index">
+          <div class="fila-inputs">
+            <input type="text" formControlName="nombre" placeholder="Nombre completo" class="input-control">
+            <input type="text" formControlName="documento" placeholder="Documento" class="input-control">
+            @if (pasajerosFormArray.length > 1) { <button type="button" class="btn-peligro" (click)="quitarPasajero($index)">X</button> }
+          </div>
+
+          <div class="zona-equipaje" formArrayName="equipaje">
+            <button type="button" class="btn-texto" (click)="agregarEquipaje($index)">🎒 + Agregar Equipaje</button>
+            @for (equip of equipajesPorPasajero($index).controls; track equipIdx; let equipIdx = $index) {
+              <div class="fila-equipaje" [formGroupName]="equipIdx">
+                <select formControlName="equipaje" class="input-control select-pequeno">
+                  <option value="">-- Tipo de maleta --</option>
+                  @for (maleta of equipajesDisponibles; track maleta.id) {
+                    <option [value]="maleta.id">{{ maleta.tamano }} (S/ {{ maleta.costo }})</option>
+                  }
+                </select>
+                <input type="number" formControlName="cantidad" min="1" class="input-control input-corto">
+                <button type="button" class="btn-peligro-chico" (click)="quitarEquipaje($index, equipIdx)">X</button>
+              </div>
+            }
+          </div>
+        </div>
+      }
+    </div>
+
+    <div class="resumen-pago" style="padding: 15px; background: #e8f4fd; margin: 20px 0; border: 1px solid #007bff; border-radius: 8px;">
+      <h3 style="margin: 0; color: #0056b3;">Total a pagar: S/ {{ totalPago.toFixed(2) }}</h3>
+    </div>
+
+    <button type="submit" class="btn-primario" [disabled]="reservaForm.invalid">✅ Confirmar Reserva</button>
+  </form>
+</div>

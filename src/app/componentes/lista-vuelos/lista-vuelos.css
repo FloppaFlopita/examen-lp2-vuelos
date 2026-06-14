@@ -1,0 +1,102 @@
+.catalogo-container {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  padding: 30px;
+}
+.cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+  flex-wrap: wrap;
+  gap: 15px;
+  border-bottom: 2px solid #f1f1f1;
+  padding-bottom: 15px;
+}
+
+.cabecera h2 {
+  margin: 0;
+  color: #2c3e50;
+  font-size: 1.8rem;
+}
+
+.filtros {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.filtros span {
+  color: #666;
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+.filtros button {
+  padding: 8px 16px;
+  border: 1px solid #ddd;
+  background: #f8f9fa;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: 600;
+  color: #555;
+  transition: all 0.3s ease;
+}
+
+.filtros button:hover {
+  background: #e2e2e2;
+}
+
+/* Color para el botón que está seleccionado */
+.filtros button.activo {
+  background-color: #007bff;
+  color: white;
+  border-color: #007bff;
+  box-shadow: 0 2px 8px rgba(0, 123, 255, 0.4);
+}
+
+.tabla-responsive {
+  overflow-x: auto;
+}
+
+.tabla-vuelos {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.tabla-vuelos th, .tabla-vuelos td {
+  padding: 15px;
+  border-bottom: 1px solid #eee;
+}
+
+.tabla-vuelos th {
+  background-color: #f8f9fa;
+  color: #444;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: 0.5px;
+}
+
+.tabla-vuelos tbody tr {
+  transition: all 0.2s;
+}
+
+.tabla-vuelos tbody tr:hover {
+  background-color: #f4f9ff; /* Un azul muy clarito al pasar el mouse */
+}
+
+.precio {
+  color: #28a745;
+  font-weight: 800;
+  font-size: 1.1rem;
+}
+
+.vacio {
+  text-align: center;
+  padding: 40px !important;
+  color: #888;
+  font-style: italic;
+}

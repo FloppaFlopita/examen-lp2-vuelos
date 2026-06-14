@@ -1,0 +1,55 @@
+<div class="catalogo-container">
+  <div class="cabecera">
+    <h2>✈️ Vuelos Disponibles</h2>
+    <div class="filtros">
+      <span>Ordenar por:</span>
+
+      <button [class.activo]="ordenActual === 'numero'" (click)="cargarVuelos('numero')">
+        # Número
+      </button>
+
+      <button [class.activo]="ordenActual === 'fecha'" (click)="cargarVuelos('fecha')">
+        📅 Fecha
+      </button>
+
+      <button [class.activo]="ordenActual === 'origen'" (click)="cargarVuelos('origen')">
+        🔤 A-Z (Origen)
+      </button>
+
+      <button [class.activo]="ordenActual === 'precio'" (click)="cargarVuelos('precio')">
+        💲 Precio (Menor)
+      </button>
+    </div>
+  </div>
+
+  <div class="tabla-responsive">
+    <table class="tabla-vuelos">
+      <thead>
+        <tr>
+          <th>Vuelo</th>
+          <th>Origen</th>
+          <th>Destino</th>
+          <th>Salida</th>
+          <th>Llegada</th>
+          <th>Precio</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (vuelo of vuelos; track vuelo.id) {
+          <tr>
+            <td><strong>{{ vuelo.numero }}</strong></td>
+            <td>{{ vuelo.origen }}</td>
+            <td>{{ vuelo.destino }}</td>
+            <td>{{ vuelo.fecha_salida }}</td>
+            <td>{{ vuelo.fecha_llegada }}</td>
+            <td class="precio">S/ {{ vuelo.precio }}</td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="6" class="vacio">Buscando vuelos en el servidor...</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>
