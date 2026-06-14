@@ -31,4 +31,12 @@ export class ReservasService {
     // Hacemos el GET a la ruta específica de buscar
     return this.http.get<Reserva>(`${this.apiUrl}buscar/`, { params });
   }
+  buscarReservaPost(documento: string, numero_vuelo: string) {
+  // Nota: El backend espera "numero_vuelo", no "numero"
+  const body = {
+    documento: documento,
+    numero_vuelo: numero_vuelo
+  };
+  return this.http.post(`${this.apiUrl}/reservas/buscar-post/`, body);
+}
 }

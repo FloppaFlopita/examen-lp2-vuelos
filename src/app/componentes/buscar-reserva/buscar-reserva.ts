@@ -2,7 +2,6 @@ import { Component, ChangeDetectorRef } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { ReservasService } from '../../servicios/reservas';
-import { Reserva } from '../../interfaces/reserva.interface';
 
 @Component({
   selector: 'app-buscar-reserva',
@@ -25,24 +24,28 @@ export class BuscarReservaComponent {
 
   ejecutarBusqueda(): void {
     if (!this.documentoBusqueda || !this.vueloBusqueda) return;
+
     this.buscando = true;
     this.reservaEncontrada = null;
     this.mensajeError = '';
 
-    this.reservasService.buscarReserva(this.documentoBusqueda, this.vueloBusqueda).subscribe({
+    // Llamamos al método POST para cumplir con el criterio 6 del examen
+    this.reservasService.buscarReservaPost({"documento":this.documentoBusqueda,"numeor_vuelo": this.vueloBusqueda}).subscribe({
       next: (res) => {
         this.reservaEncontrada = res;
         this.buscando = false;
-        this.cdr.detectChanges();
+        this.cdr.detectChanges(); // Refresco para mostrar la boleta
       },
-      error: () => {
-        this.mensajeError = 'No se encontró la reserva.';
+      error: (err) => {
+        // Mostramos el mensaje 'detail' que viene del servidor (404)
+        this.mensajeError = err.error?.detail || 'No se encontró la reserva.';
         this.buscando = false;
-        this.cdr.detectChanges();
+        this.cdr.detectChanges(); // Refresco para mostrar el error
       }
     });
   }
 
+  // Cálculo para el criterio 10
   calcularDiasRestantes(fechaSalida: string): number {
     const hoy = new Date();
     const fechaVuelo = new Date(fechaSalida);
